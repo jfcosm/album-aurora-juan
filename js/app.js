@@ -1,11 +1,200 @@
 /**
  * Aurora & Juan — Álbum de Matrimonio (La Serena, 24 de Junio de 2016)
- * Arquitectura 100% vanilla ES module: liviana, sin dependencias y accesible.
+ * Arquitectura 100% vanilla ES module: liviana, bilingüe (ES/EN), tema claro/oscuro y accesible.
  */
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
+const COLOR_SCHEME_KEY = 'color-scheme';
+const LANG_STORAGE_KEY = 'album-lang';
+const THEME_COLORS = { light: '#faf7f2', dark: '#141210' };
+
+const I18N = {
+  es: {
+    skipToPhotos: 'Ir a las fotografías',
+    brandAria: 'Aurora y Juan — Inicio',
+    mainNavAria: 'Navegación principal',
+    navPhotos: 'Fotografías',
+    navVideos: 'Videos',
+    switchToDark: 'Activar tema oscuro',
+    switchToLight: 'Activar tema claro',
+    heroAria: 'Portada del álbum',
+    heroCtaPhotos: 'Explorar fotografías',
+    heroCtaVideos: 'Ver videos',
+    heroScrollAria: 'Desplazar hacia el contenido',
+    storyHeading: 'Detalles de la celebración',
+    factDateLabel: 'Fecha',
+    factLocationLabel: 'Lugar',
+    factArchiveLabel: 'Archivo',
+    photosEyebrow: 'Colección fotográfica',
+    photosTitle: 'Fotografías',
+    albumFiltersAria: 'Filtrar fotografías por momento',
+    densityAria: 'Densidad de la galería',
+    densityComfortable: 'Vista amplia',
+    densityCompact: 'Vista compacta',
+    photosEmptyTitle: 'Aún no hay fotografías en la carpeta fotos/',
+    photosEmptyDesc:
+      'Sube tus imágenes en formato JPG, PNG o WebP dentro de fotos/ en GitHub para que aparezcan automáticamente aquí.',
+    videosEyebrow: 'Archivo audiovisual',
+    videosTitle: 'Videos del Matrimonio',
+    videosLead:
+      'Revive en orden cronológico los momentos grabados de nuestro matrimonio en La Serena. Toca cualquier video para verlo en pantalla completa.',
+    playFullPlaylist: 'Reproducir playlist completa',
+    viewOnYoutube: 'Ver en YouTube ↗',
+    videoFiltersAria: 'Filtrar videos por momento',
+    videosEmptyTitle: 'Aún no se han agregado videos',
+    videosEmptyDesc: 'Agrega los enlaces no listados de YouTube en data/videos.json.',
+    backToTop: 'Volver arriba',
+    allPhotos: 'Todas',
+    allVideos: 'Todos',
+    photoSingular: 'fotografía',
+    photoPlural: 'fotografías',
+    videoSingular: 'video',
+    videoPlural: 'videos',
+    totalRuntimeSuffix: 'en total',
+    minUnit: 'min',
+    secUnit: 's',
+    hourUnit: 'h',
+    videoPrefix: 'Video',
+    photoLabel: 'Fotografía',
+    defaultAlbum: 'Recuerdos',
+    defaultPhotoAlt: 'Fotografía del matrimonio de Aurora y Juan',
+    expandPhotoAria: (i, total, label) => `Ampliar fotografía ${i} de ${total}: ${label}`,
+    playVideoAria: (i, title) => `Reproducir video ${i}: ${title}`,
+    videoThumbAlt: (title) => `Miniatura de ${title}`,
+    downloadOriginalAria: 'Descargar fotografía original',
+    downloadOriginalTitle: 'Descargar original',
+    closeLightboxAria: 'Cerrar visor',
+    closeEscTitle: 'Cerrar (Esc)',
+    prevPhotoAria: 'Fotografía anterior',
+    nextPhotoAria: 'Fotografía siguiente',
+    closeVideoAria: 'Cerrar reproductor',
+    videoPrev: '← Anterior',
+    videoNext: 'Siguiente →',
+    videoPrevAria: 'Video anterior',
+    videoNextAria: 'Video siguiente',
+    openOnYoutube: 'Abrir en YouTube ↗',
+    openPlaylistOnYoutube: 'Abrir playlist en YouTube ↗',
+    continuousPlayback: 'Reproducción continua',
+    playlistDesc:
+      'Todos los videos del matrimonio de Aurora y Juan en reproducción continua desde YouTube.',
+    pendingYoutubeCard: 'Pendiente de enlazar con YouTube en data/videos.json',
+    pendingYoutubeTitle: 'Enlace de YouTube pendiente',
+    pendingYoutubeDesc:
+      'Abre el archivo <code>data/videos.json</code> y reemplaza el valor de <code>"youtube"</code> por el enlace o ID de tu video no listado en YouTube.',
+  },
+  en: {
+    skipToPhotos: 'Skip to photographs',
+    brandAria: 'Aurora & Juan — Home',
+    mainNavAria: 'Main navigation',
+    navPhotos: 'Photos',
+    navVideos: 'Videos',
+    switchToDark: 'Switch to dark theme',
+    switchToLight: 'Switch to light theme',
+    heroAria: 'Album cover',
+    heroCtaPhotos: 'Explore photographs',
+    heroCtaVideos: 'Watch videos',
+    heroScrollAria: 'Scroll to content',
+    storyHeading: 'Celebration details',
+    factDateLabel: 'Date',
+    factLocationLabel: 'Location',
+    factArchiveLabel: 'Archive',
+    photosEyebrow: 'Photo collection',
+    photosTitle: 'Photographs',
+    albumFiltersAria: 'Filter photographs by moment',
+    densityAria: 'Gallery layout density',
+    densityComfortable: 'Spacious view',
+    densityCompact: 'Compact view',
+    photosEmptyTitle: 'No photographs in the fotos/ folder yet',
+    photosEmptyDesc:
+      'Upload JPG, PNG, or WebP images into the fotos/ folder on GitHub to display them here automatically.',
+    videosEyebrow: 'Film archive',
+    videosTitle: 'Wedding Videos',
+    videosLead:
+      'Relive the filmed moments of our wedding in La Serena in chronological order. Tap any clip to watch in full screen.',
+    playFullPlaylist: 'Play full playlist',
+    viewOnYoutube: 'Watch on YouTube ↗',
+    videoFiltersAria: 'Filter videos by chapter',
+    videosEmptyTitle: 'No videos added yet',
+    videosEmptyDesc: 'Add your unlisted YouTube links to data/videos.json.',
+    backToTop: 'Back to top',
+    allPhotos: 'All',
+    allVideos: 'All',
+    photoSingular: 'photograph',
+    photoPlural: 'photographs',
+    videoSingular: 'video',
+    videoPlural: 'videos',
+    totalRuntimeSuffix: 'total',
+    minUnit: 'min',
+    secUnit: 'sec',
+    hourUnit: 'hr',
+    videoPrefix: 'Film',
+    photoLabel: 'Photograph',
+    defaultAlbum: 'Memories',
+    defaultPhotoAlt: 'Wedding photograph of Aurora and Juan',
+    expandPhotoAria: (i, total, label) => `Enlarge photograph ${i} of ${total}: ${label}`,
+    playVideoAria: (i, title) => `Play video ${i}: ${title}`,
+    videoThumbAlt: (title) => `Thumbnail for ${title}`,
+    downloadOriginalAria: 'Download original photograph',
+    downloadOriginalTitle: 'Download original',
+    closeLightboxAria: 'Close viewer',
+    closeEscTitle: 'Close (Esc)',
+    prevPhotoAria: 'Previous photograph',
+    nextPhotoAria: 'Next photograph',
+    closeVideoAria: 'Close video player',
+    videoPrev: '← Previous',
+    videoNext: 'Next →',
+    videoPrevAria: 'Previous video',
+    videoNextAria: 'Next video',
+    openOnYoutube: 'Open on YouTube ↗',
+    openPlaylistOnYoutube: 'Open playlist on YouTube ↗',
+    continuousPlayback: 'Continuous playback',
+    playlistDesc:
+      'All wedding clips from Aurora & Juan playing continuously from YouTube.',
+    pendingYoutubeCard: 'Pending YouTube link in data/videos.json',
+    pendingYoutubeTitle: 'YouTube link pending',
+    pendingYoutubeDesc:
+      'Open <code>data/videos.json</code> and replace <code>"youtube"</code> with your unlisted YouTube link or video ID.',
+  },
+};
+
+const ALBUM_TRANSLATIONS_EN = {
+  recuerdos: 'Memories',
+  ceremonia: 'Ceremony',
+  recepción: 'Reception',
+  recepcion: 'Reception',
+  celebración: 'Celebration',
+  celebracion: 'Celebration',
+  detalles: 'Details',
+  sesión: 'Portrait Session',
+  sesion: 'Portrait Session',
+  preparativos: 'Getting Ready',
+  familia: 'Family',
+  amigos: 'Friends',
+  fiesta: 'Party',
+  retratos: 'Portraits',
+  iglesia: 'Church',
+  civil: 'Civil Ceremony',
+  cóctel: 'Cocktail',
+  coctel: 'Cocktail',
+};
+
+const MONTHS_ES_TO_EN = {
+  enero: 'January',
+  febrero: 'February',
+  marzo: 'March',
+  abril: 'April',
+  mayo: 'May',
+  junio: 'June',
+  julio: 'July',
+  agosto: 'August',
+  septiembre: 'September',
+  octubre: 'October',
+  noviembre: 'November',
+  diciembre: 'December',
+};
 
 const state = {
+  lang: 'es',
   config: null,
   photos: [],
   filteredPhotos: [],
@@ -14,6 +203,7 @@ const state = {
   playlistId: null,
   playlistUrl: null,
   playlistTitle: 'Matrimonio Aurora y Juan',
+  playlistTitleEn: "Aurora & Juan's Wedding",
   activeAlbum: 'todas',
   activeVideoChapter: 'todos',
   density: 'comfortable',
@@ -24,18 +214,27 @@ const state = {
 };
 
 const dom = {
+  metaColorScheme: document.querySelector('meta[name="color-scheme"]'),
+  metaThemeColor: document.getElementById('meta-theme-color'),
   header: document.getElementById('site-header'),
+  brandLink: document.getElementById('brand-link'),
+  mainNav: document.getElementById('main-nav'),
+  langButtons: [...document.querySelectorAll('.lang-btn')],
+  themeToggle: document.getElementById('theme-toggle'),
   navPhotoCount: document.getElementById('nav-photo-count'),
   navVideoCount: document.getElementById('nav-video-count'),
+  heroSection: document.getElementById('hero-section'),
   heroImage: document.getElementById('hero-image'),
   heroEyebrow: document.getElementById('hero-eyebrow'),
   heroTitle: document.getElementById('hero-title'),
   heroSubtitle: document.getElementById('hero-subtitle'),
+  heroScrollLink: document.getElementById('hero-scroll-link'),
   storyDedication: document.getElementById('story-dedication'),
   factDate: document.getElementById('fact-date'),
   factLocation: document.getElementById('fact-location'),
   factCounts: document.getElementById('fact-counts'),
   albumFilters: document.getElementById('album-filters'),
+  densityToggle: document.getElementById('density-toggle'),
   photoGrid: document.getElementById('photo-grid'),
   photosEmpty: document.getElementById('photos-empty'),
   videoSummary: document.getElementById('video-summary'),
@@ -45,6 +244,7 @@ const dom = {
   videoFilters: document.getElementById('video-filters'),
   videoGrid: document.getElementById('video-grid'),
   videosEmpty: document.getElementById('videos-empty'),
+  footerMeta: document.getElementById('footer-meta'),
   densityButtons: [...document.querySelectorAll('.density-btn')],
 
   // Lightbox de fotos
@@ -72,6 +272,210 @@ const dom = {
   videoNext: document.getElementById('video-next'),
   videoModalExternal: document.getElementById('video-modal-external'),
 };
+
+function t() {
+  return I18N[state.lang] || I18N.es;
+}
+
+/* ==========================================================================
+   Tema Claro / Oscuro (<meta name="color-scheme"> + localStorage + sistema)
+   ========================================================================== */
+
+const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function safeGetStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Modo privado o almacenamiento bloqueado: el tema sigue aplicándose en memoria
+  }
+}
+
+function safeRemoveStorage(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Ignorar
+  }
+}
+
+function getSystemScheme() {
+  return darkMediaQuery.matches ? 'dark' : 'light';
+}
+
+function getStoredScheme() {
+  const saved = safeGetStorage(COLOR_SCHEME_KEY);
+  return saved === 'light' || saved === 'dark' ? saved : null;
+}
+
+function getEffectiveScheme() {
+  return getStoredScheme() || getSystemScheme();
+}
+
+function syncThemeChrome() {
+  const stored = getStoredScheme();
+  if (dom.metaColorScheme) {
+    dom.metaColorScheme.content = stored ?? 'light dark';
+  }
+  const effective = stored || getSystemScheme();
+  if (dom.metaThemeColor) {
+    dom.metaThemeColor.content = THEME_COLORS[effective];
+  }
+  if (dom.themeToggle) {
+    const dict = t();
+    dom.themeToggle.title = effective === 'dark' ? dict.switchToLight : dict.switchToDark;
+  }
+}
+
+function toggleColorScheme() {
+  const system = getSystemScheme();
+  const rendered = getEffectiveScheme();
+  const target = rendered === 'dark' ? 'light' : 'dark';
+
+  // Si el usuario vuelve al esquema del sistema, eliminamos el override en vez de fijarlo
+  if (target === system) {
+    safeRemoveStorage(COLOR_SCHEME_KEY);
+  } else {
+    safeSetStorage(COLOR_SCHEME_KEY, target);
+  }
+  syncThemeChrome();
+}
+
+/* ==========================================================================
+   Internacionalización (ES / EN)
+   ========================================================================== */
+
+function getInitialLang() {
+  try {
+    const param = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    if (param === 'es' || param === 'en') return param;
+  } catch {
+    // Ignorar
+  }
+  const saved = safeGetStorage(LANG_STORAGE_KEY);
+  if (saved === 'es' || saved === 'en') return saved;
+  return 'es';
+}
+
+function format12Hour(hourStr, minStr) {
+  const h24 = Number(hourStr);
+  const period = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${minStr} ${period}`;
+}
+
+function localizeAlbumLabel(album) {
+  const raw = album || 'Recuerdos';
+  if (state.lang === 'es') return raw;
+  return ALBUM_TRANSLATIONS_EN[raw.toLowerCase()] || raw;
+}
+
+function localizePhotoCaption(caption) {
+  if (!caption) return '';
+  if (state.lang === 'es') return caption;
+  const match = caption.match(/^(\d{1,2})\s+de\s+([A-Za-zÁÉÍÓÚáéíóú]+)\s+de\s+(\d{4})\s*·\s*(\d{2}):(\d{2})\s*hrs$/i);
+  if (!match) return caption;
+  const [, day, monthEs, year, hh, mm] = match;
+  const monthEn = MONTHS_ES_TO_EN[monthEs.toLowerCase()] || monthEs;
+  return `${monthEn} ${Number(day)}, ${year} · ${format12Hour(hh, mm)}`;
+}
+
+function localizePhotoAlt(photo) {
+  if (state.lang === 'es') {
+    return photo.alt || photo.caption || t().defaultPhotoAlt;
+  }
+  const albumEn = localizeAlbumLabel(photo.album);
+  const capEn = localizePhotoCaption(photo.caption);
+  return capEn
+    ? `${t().defaultPhotoAlt} — ${albumEn} (${capEn})`
+    : `${t().defaultPhotoAlt} — ${albumEn}`;
+}
+
+function getVideoField(video, field) {
+  if (state.lang === 'en') {
+    const enVal = video[`${field}_en`];
+    if (enVal) return enVal;
+  }
+  return video[field] || '';
+}
+
+function applyStaticTranslations() {
+  const dict = t();
+  document.documentElement.lang = state.lang;
+
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const key = el.dataset.i18n;
+    if (typeof dict[key] === 'string') {
+      el.textContent = dict[key];
+    }
+  }
+
+  for (const btn of dom.langButtons) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.lang));
+  }
+
+  dom.brandLink?.setAttribute('aria-label', dict.brandAria);
+  dom.mainNav?.setAttribute('aria-label', dict.mainNavAria);
+  dom.heroSection?.setAttribute('aria-label', dict.heroAria);
+  dom.heroScrollLink?.setAttribute('aria-label', dict.heroScrollAria);
+  dom.albumFilters?.setAttribute('aria-label', dict.albumFiltersAria);
+  dom.densityToggle?.setAttribute('aria-label', dict.densityAria);
+  dom.videoFilters?.setAttribute('aria-label', dict.videoFiltersAria);
+
+  for (const btn of dom.densityButtons) {
+    const isCompact = btn.dataset.density === 'compact';
+    btn.title = isCompact ? dict.densityCompact : dict.densityComfortable;
+  }
+
+  dom.lightboxDownload?.setAttribute('aria-label', dict.downloadOriginalAria);
+  dom.lightboxDownload?.setAttribute('title', dict.downloadOriginalTitle);
+  dom.lightboxClose?.setAttribute('aria-label', dict.closeLightboxAria);
+  dom.lightboxClose?.setAttribute('title', dict.closeEscTitle);
+  dom.lightboxPrev?.setAttribute('aria-label', dict.prevPhotoAria);
+  dom.lightboxNext?.setAttribute('aria-label', dict.nextPhotoAria);
+
+  dom.videoModalClose?.setAttribute('aria-label', dict.closeVideoAria);
+  dom.videoModalClose?.setAttribute('title', dict.closeEscTitle);
+  dom.videoPrev?.setAttribute('aria-label', dict.videoPrevAria);
+  dom.videoNext?.setAttribute('aria-label', dict.videoNextAria);
+
+  syncThemeChrome();
+}
+
+function setLanguage(lang, { persist = true } = {}) {
+  const normalized = lang === 'en' ? 'en' : 'es';
+  state.lang = normalized;
+  if (persist) {
+    safeSetStorage(LANG_STORAGE_KEY, normalized);
+  }
+
+  applyStaticTranslations();
+  applyConfig(state.config);
+  updateCounts();
+  renderAlbumFilters();
+  renderPhotoGrid();
+  renderVideoFilters();
+  renderVideos();
+
+  if (dom.photoLightbox.open) {
+    updateLightboxSlide(state.currentPhotoIndex);
+  }
+  if (dom.videoModal.open) {
+    if (state.isPlaylistMode) {
+      updatePlaylistModalText();
+    } else {
+      updateVideoModalText();
+    }
+  }
+}
 
 /* ==========================================================================
    Utilidades de Top-Layer Dialog (Fallback Safari/Firefox y closedby)
@@ -118,7 +522,6 @@ async function closeTopLayer(dialog) {
 }
 
 function enhanceDialog(dialog) {
-  // Enruta cierres nativos (Esc / light-dismiss) para animar salida donde falta overlay/allow-discrete
   dialog.addEventListener('cancel', (event) => {
     if (!supportsTopLayerExit()) {
       event.preventDefault();
@@ -126,13 +529,11 @@ function enhanceDialog(dialog) {
     }
   });
 
-  // Reinicia returnValue al cerrar para evitar valores obsoletos
   dialog.addEventListener('close', () => {
     dialog.removeAttribute('data-closing');
     dialog.returnValue = '';
   });
 
-  // Fallback obligatorio de light-dismiss para navegadores sin <dialog closedby="any"> (ej. Safari)
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     const isOutside = (event) => {
       const rect = dialog.getBoundingClientRect();
@@ -179,10 +580,6 @@ function hasImageExt(name) {
   return IMAGE_EXTENSIONS.has(name.slice(dot).toLowerCase());
 }
 
-/**
- * Si data/fotos.json está vacío y el repositorio en GitHub es público,
- * descubre automáticamente las fotos dentro de la carpeta configurada (`fotos/`).
- */
 async function discoverPhotosFromGitHub(githubCfg) {
   if (!githubCfg?.owner || !githubCfg?.repo) return [];
   const folder = githubCfg.photosFolder || 'fotos';
@@ -232,7 +629,6 @@ function extractYouTubeId(input) {
   const trimmed = input.trim();
   if (!trimmed || trimmed.startsWith('REEMPLAZAR')) return null;
 
-  // ID puro de 11 caracteres
   if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
     return trimmed;
   }
@@ -265,18 +661,34 @@ function extractYouTubeId(input) {
 
 function applyConfig(config) {
   if (!config) return;
-  if (config.title) document.title = config.title;
-  if (config.location && config.date) {
-    dom.heroEyebrow.textContent = `${config.location} · ${config.date}`;
+  const localized = config.i18n?.[state.lang] || config;
+
+  if (localized.title || config.title) {
+    document.title = localized.title || config.title;
   }
-  if (config.subtitle) dom.heroSubtitle.textContent = config.subtitle;
-  if (config.dedication) dom.storyDedication.textContent = config.dedication;
-  if (config.date) dom.factDate.textContent = config.date;
-  if (config.location) dom.factLocation.textContent = config.location;
+  const location = localized.location || config.location;
+  const date = localized.date || config.date;
+  if (location && date) {
+    dom.heroEyebrow.textContent = `${location} · ${date}`;
+  }
+  if (localized.subtitle || config.subtitle) {
+    dom.heroSubtitle.textContent = localized.subtitle || config.subtitle;
+  }
+  if (localized.dedication || config.dedication) {
+    dom.storyDedication.textContent = localized.dedication || config.dedication;
+  }
+  if (date) dom.factDate.textContent = date;
+  if (location) dom.factLocation.textContent = location;
+  if (dom.footerMeta && localized.footerLocation) {
+    dom.footerMeta.textContent = localized.footerLocation;
+  }
 
   if (config.hero?.src) {
-    dom.heroImage.src = config.hero.src;
-    if (config.hero.alt) dom.heroImage.alt = config.hero.alt;
+    const targetHeroSrc = encodeAssetPath(config.hero.src);
+    if (dom.heroImage.getAttribute('src') !== targetHeroSrc) {
+      dom.heroImage.src = targetHeroSrc;
+    }
+    dom.heroImage.alt = localized.heroAlt || config.hero.alt || '';
     if (config.hero.width) dom.heroImage.width = config.hero.width;
     if (config.hero.height) dom.heroImage.height = config.hero.height;
   }
@@ -292,6 +704,7 @@ function parseDurationSeconds(dur) {
 }
 
 function formatTotalRuntime(videos) {
+  const dict = t();
   const totalSec = videos.reduce((acc, v) => acc + parseDurationSeconds(v.duration), 0);
   if (!totalSec) return '';
   const mins = Math.floor(totalSec / 60);
@@ -299,24 +712,27 @@ function formatTotalRuntime(videos) {
   if (mins >= 60) {
     const hrs = Math.floor(mins / 60);
     const remMins = mins % 60;
-    return `${hrs} h ${remMins} min`;
+    return `${hrs} ${dict.hourUnit} ${remMins} ${dict.minUnit}`;
   }
-  return secs > 0 ? `${mins} min ${secs} s` : `${mins} min`;
+  return secs > 0
+    ? `${mins} ${dict.minUnit} ${secs} ${dict.secUnit}`
+    : `${mins} ${dict.minUnit}`;
 }
 
 function updateCounts() {
+  const dict = t();
   const pCount = state.photos.length;
   const vCount = state.videos.length;
   dom.navPhotoCount.textContent = pCount ? `(${pCount})` : '';
   dom.navVideoCount.textContent = vCount ? `(${vCount})` : '';
-  const pLabel = pCount === 1 ? 'fotografía' : 'fotografías';
-  const vLabel = vCount === 1 ? 'video' : 'videos';
+  const pLabel = pCount === 1 ? dict.photoSingular : dict.photoPlural;
+  const vLabel = vCount === 1 ? dict.videoSingular : dict.videoPlural;
   dom.factCounts.textContent = `${pCount} ${pLabel} · ${vCount} ${vLabel}`;
 
   if (dom.videoSummary) {
     const runtime = formatTotalRuntime(state.videos);
     dom.videoSummary.textContent = vCount
-      ? `${vCount} ${vLabel}${runtime ? ` · ${runtime} en total` : ''}`
+      ? `${vCount} ${vLabel}${runtime ? ` · ${runtime} ${dict.totalRuntimeSuffix}` : ''}`
       : '';
   }
 
@@ -343,7 +759,7 @@ function renderAlbumFilters() {
   const albumMap = new Map();
   for (const photo of state.photos) {
     const slug = photo.albumSlug || 'general';
-    const label = photo.album || 'Recuerdos';
+    const label = localizeAlbumLabel(photo.album);
     const entry = albumMap.get(slug) || { slug, label, count: 0 };
     entry.count += 1;
     albumMap.set(slug, entry);
@@ -351,7 +767,6 @@ function renderAlbumFilters() {
 
   dom.albumFilters.innerHTML = '';
 
-  // Si todas las fotos están en un único álbum, ocultamos los filtros redundantes
   if (albumMap.size <= 1) {
     dom.albumFilters.hidden = true;
     return;
@@ -359,7 +774,7 @@ function renderAlbumFilters() {
 
   dom.albumFilters.hidden = false;
   const albums = [
-    { slug: 'todas', label: 'Todas', count: state.photos.length },
+    { slug: 'todas', label: t().allPhotos, count: state.photos.length },
     ...albumMap.values(),
   ];
 
@@ -369,7 +784,7 @@ function renderAlbumFilters() {
     btn.type = 'button';
     btn.className = 'filter-pill';
     btn.setAttribute('aria-pressed', String(state.activeAlbum === album.slug));
-    btn.innerHTML = `<span>${album.label}</span><span class="filter-pill__count">${album.count}</span>`;
+    btn.innerHTML = `<span>${escapeHtml(album.label)}</span><span class="filter-pill__count">${album.count}</span>`;
     btn.addEventListener('click', () => {
       if (state.activeAlbum === album.slug) return;
       state.activeAlbum = album.slug;
@@ -382,6 +797,10 @@ function renderAlbumFilters() {
 }
 
 function createPhotoCard(photo, index) {
+  const dict = t();
+  const albumLabel = localizeAlbumLabel(photo.album);
+  const captionLabel = localizePhotoCaption(photo.caption);
+
   const figure = document.createElement('figure');
   figure.className = 'photo-card';
 
@@ -390,7 +809,7 @@ function createPhotoCard(photo, index) {
   button.className = 'photo-card__trigger';
   button.setAttribute(
     'aria-label',
-    `Ampliar fotografía ${index + 1} de ${state.filteredPhotos.length}: ${photo.caption || photo.album}`
+    dict.expandPhotoAria(index + 1, state.filteredPhotos.length, captionLabel || albumLabel)
   );
   button.addEventListener('click', () => openPhotoLightbox(index));
 
@@ -402,7 +821,7 @@ function createPhotoCard(photo, index) {
 
   const img = document.createElement('img');
   img.src = encodeAssetPath(photo.src);
-  img.alt = photo.alt || photo.caption || 'Fotografía del matrimonio de Aurora y Juan';
+  img.alt = localizePhotoAlt(photo);
   if (photo.width) img.width = photo.width;
   if (photo.height) img.height = photo.height;
   // Imágenes bajo el pliegue: solo loading="lazy" (sin fetchpriority="low")
@@ -418,8 +837,8 @@ function createPhotoCard(photo, index) {
   const overlay = document.createElement('figcaption');
   overlay.className = 'photo-card__overlay';
   overlay.innerHTML = `
-    <span class="photo-card__album">${escapeHtml(photo.album || 'Recuerdos')}</span>
-    ${photo.caption ? `<span class="photo-card__caption">${escapeHtml(photo.caption)}</span>` : ''}
+    <span class="photo-card__album">${escapeHtml(albumLabel)}</span>
+    ${captionLabel ? `<span class="photo-card__caption">${escapeHtml(captionLabel)}</span>` : ''}
   `;
 
   button.append(frame, overlay);
@@ -447,7 +866,6 @@ function renderPhotoGrid() {
     return col;
   });
 
-  // Distribución equilibrada por altura estimada preservando orden cronológico superior->inferior
   const colHeights = new Array(numCols).fill(0);
 
   photos.forEach((photo, index) => {
@@ -499,11 +917,11 @@ function updateLightboxSlide(index) {
   const photo = state.filteredPhotos[safeIndex];
   const safeSrc = encodeAssetPath(photo.src);
 
-  dom.lightboxAlbum.textContent = photo.album || 'Fotografía';
+  dom.lightboxAlbum.textContent = localizeAlbumLabel(photo.album);
   dom.lightboxCounter.textContent = `${safeIndex + 1} / ${total}`;
   dom.lightboxImg.src = safeSrc;
-  dom.lightboxImg.alt = photo.alt || photo.caption || 'Fotografía del matrimonio de Aurora y Juan';
-  dom.lightboxCaption.textContent = photo.caption || '';
+  dom.lightboxImg.alt = localizePhotoAlt(photo);
+  dom.lightboxCaption.textContent = localizePhotoCaption(photo.caption);
   dom.lightboxDownload.href = safeSrc;
 
   const multiple = total > 1;
@@ -533,8 +951,8 @@ function getPosterForVideo(video, ytId) {
 function renderVideoFilters() {
   const chapterMap = new Map();
   for (const video of state.videos) {
-    const label = video.chapter || 'Momentos';
-    const slug = label.toLowerCase();
+    const slug = (video.chapter || 'momentos').toLowerCase();
+    const label = getVideoField(video, 'chapter') || t().defaultAlbum;
     const entry = chapterMap.get(slug) || { slug, label, count: 0 };
     entry.count += 1;
     chapterMap.set(slug, entry);
@@ -548,7 +966,7 @@ function renderVideoFilters() {
 
   dom.videoFilters.hidden = false;
   const chapters = [
-    { slug: 'todos', label: 'Todos', count: state.videos.length },
+    { slug: 'todos', label: t().allVideos, count: state.videos.length },
     ...chapterMap.values(),
   ];
 
@@ -574,11 +992,12 @@ function filterAndRenderVideos() {
   state.filteredVideos =
     state.activeVideoChapter === 'todos'
       ? [...state.videos]
-      : state.videos.filter((v) => (v.chapter || 'Momentos').toLowerCase() === state.activeVideoChapter);
+      : state.videos.filter((v) => (v.chapter || 'momentos').toLowerCase() === state.activeVideoChapter);
   renderVideos();
 }
 
 function renderVideos() {
+  const dict = t();
   dom.videoGrid.innerHTML = '';
   if (!state.filteredVideos.length) {
     dom.videosEmpty.hidden = false;
@@ -590,24 +1009,28 @@ function renderVideos() {
 
   state.filteredVideos.forEach((video, index) => {
     const ytId = extractYouTubeId(video.youtube);
+    const title = getVideoField(video, 'title');
+    const chapter = getVideoField(video, 'chapter');
+    const time = getVideoField(video, 'time');
+    const description = getVideoField(video, 'description');
+
     const card = document.createElement('article');
     card.className = 'video-card';
 
     const posterBtn = document.createElement('button');
     posterBtn.type = 'button';
     posterBtn.className = 'video-card__poster-btn';
-    posterBtn.setAttribute('aria-label', `Reproducir video ${index + 1}: ${video.title}`);
+    posterBtn.setAttribute('aria-label', dict.playVideoAria(index + 1, title));
     posterBtn.addEventListener('click', () => openVideoAtIndex(index));
 
     const img = document.createElement('img');
     img.src = getPosterForVideo(video, ytId);
-    img.alt = `Miniatura de ${video.title}`;
+    img.alt = dict.videoThumbAlt(title);
     img.width = 640;
     img.height = 360;
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    // Si maxresdefault no existe en YouTube (120x90 gris), cambia a mqdefault (16:9 sin barras)
     if (ytId && !video.poster) {
       img.addEventListener('load', () => {
         if (img.naturalWidth <= 120 && img.src.includes('maxresdefault')) {
@@ -623,7 +1046,7 @@ function renderVideos() {
     const badges = document.createElement('span');
     badges.className = 'video-card__badge-row';
     badges.innerHTML = `
-      ${video.chapter ? `<span class="video-card__chapter">${escapeHtml(video.chapter)}</span>` : '<span></span>'}
+      ${chapter ? `<span class="video-card__chapter">${escapeHtml(chapter)}</span>` : '<span></span>'}
       ${video.duration ? `<span class="video-card__duration">${escapeHtml(video.duration)}</span>` : ''}
     `;
 
@@ -643,12 +1066,12 @@ function renderVideos() {
     const numLabel = String(index + 1).padStart(2, '0');
     body.innerHTML = `
       <div class="video-card__meta">
-        <span>Video ${numLabel}</span>
-        ${video.time ? `<span>${escapeHtml(video.time)}</span>` : ''}
+        <span>${escapeHtml(dict.videoPrefix)} ${numLabel}</span>
+        ${time ? `<span>${escapeHtml(time)}</span>` : ''}
       </div>
-      <h3 class="video-card__title">${escapeHtml(video.title)}</h3>
-      ${video.description ? `<p class="video-card__desc">${escapeHtml(video.description)}</p>` : ''}
-      ${!ytId ? '<p class="video-card__pending">Pendiente de enlazar con YouTube en data/videos.json</p>' : ''}
+      <h3 class="video-card__title">${escapeHtml(title)}</h3>
+      ${description ? `<p class="video-card__desc">${escapeHtml(description)}</p>` : ''}
+      ${!ytId ? `<p class="video-card__pending">${escapeHtml(dict.pendingYoutubeCard)}</p>` : ''}
     `;
 
     card.append(posterBtn, body);
@@ -669,7 +1092,35 @@ function createYouTubeIframe(src, title) {
   return iframe;
 }
 
+function updateVideoModalText() {
+  const dict = t();
+  const total = state.filteredVideos.length;
+  const video = state.filteredVideos[state.currentVideoIndex];
+  if (!video) return;
+
+  const chapter = getVideoField(video, 'chapter');
+  const time = getVideoField(video, 'time');
+  dom.videoModalChapter.textContent = [chapter, time].filter(Boolean).join(' · ') || dict.videoPrefix;
+  dom.videoModalTitle.textContent = getVideoField(video, 'title') || dict.videosTitle;
+  dom.videoModalCounter.textContent = `${state.currentVideoIndex + 1} / ${total}`;
+  dom.videoModalDesc.textContent = getVideoField(video, 'description');
+  dom.videoModalExternal.textContent = dict.openOnYoutube;
+}
+
+function updatePlaylistModalText() {
+  const dict = t();
+  const vCount = state.videos.length;
+  const vLabel = vCount === 1 ? dict.videoSingular : dict.videoPlural;
+  dom.videoModalChapter.textContent = dict.continuousPlayback;
+  dom.videoModalTitle.textContent =
+    state.lang === 'en' ? state.playlistTitleEn : state.playlistTitle;
+  dom.videoModalCounter.textContent = `${vCount} ${vLabel}`;
+  dom.videoModalDesc.textContent = dict.playlistDesc;
+  dom.videoModalExternal.textContent = dict.openPlaylistOnYoutube;
+}
+
 function openVideoAtIndex(index) {
+  const dict = t();
   const total = state.filteredVideos.length;
   if (!total) return;
 
@@ -680,27 +1131,22 @@ function openVideoAtIndex(index) {
   const video = state.filteredVideos[safeIndex];
   const ytId = extractYouTubeId(video.youtube);
 
-  dom.videoModalChapter.textContent = [video.chapter, video.time].filter(Boolean).join(' · ') || 'Video';
-  dom.videoModalTitle.textContent = video.title || 'Video del matrimonio';
-  dom.videoModalCounter.textContent = `${safeIndex + 1} / ${total}`;
-  dom.videoModalDesc.textContent = video.description || '';
+  updateVideoModalText();
   dom.videoModalNav.hidden = total <= 1;
   dom.videoPlayerHost.innerHTML = '';
 
   if (ytId) {
     const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1`;
-    dom.videoPlayerHost.appendChild(createYouTubeIframe(embedSrc, video.title || 'Video de YouTube'));
+    dom.videoPlayerHost.appendChild(
+      createYouTubeIframe(embedSrc, getVideoField(video, 'title') || 'YouTube')
+    );
     dom.videoModalExternal.href = `https://youtu.be/${encodeURIComponent(ytId)}`;
-    dom.videoModalExternal.textContent = 'Abrir en YouTube ↗';
     dom.videoModalExternal.hidden = false;
   } else {
     dom.videoPlayerHost.innerHTML = `
       <div class="video-placeholder">
-        <p class="video-placeholder__title">Enlace de YouTube pendiente</p>
-        <p class="video-placeholder__text">
-          Abre el archivo <code>data/videos.json</code> y reemplaza el valor de <code>"youtube"</code>
-          por el enlace o ID de tu video no listado en YouTube.
-        </p>
+        <p class="video-placeholder__title">${escapeHtml(dict.pendingYoutubeTitle)}</p>
+        <p class="video-placeholder__text">${dict.pendingYoutubeDesc}</p>
       </div>
     `;
     dom.videoModalExternal.hidden = true;
@@ -715,20 +1161,16 @@ function openFullPlaylistModal() {
   if (!state.playlistId) return;
   state.isPlaylistMode = true;
 
-  dom.videoModalChapter.textContent = 'Reproducción continua';
-  dom.videoModalTitle.textContent = state.playlistTitle || 'Matrimonio Aurora y Juan';
-  dom.videoModalCounter.textContent = `${state.videos.length} videos`;
-  dom.videoModalDesc.textContent =
-    'Todos los videos del matrimonio de Aurora y Juan en reproducción continua desde YouTube.';
+  updatePlaylistModalText();
   dom.videoModalNav.hidden = true;
   dom.videoPlayerHost.innerHTML = '';
 
   const embedSrc = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(state.playlistId)}&autoplay=1&rel=0&modestbranding=1`;
-  dom.videoPlayerHost.appendChild(createYouTubeIframe(embedSrc, state.playlistTitle));
+  const title = state.lang === 'en' ? state.playlistTitleEn : state.playlistTitle;
+  dom.videoPlayerHost.appendChild(createYouTubeIframe(embedSrc, title));
 
   dom.videoModalExternal.href =
     state.playlistUrl || `https://www.youtube.com/playlist?list=${encodeURIComponent(state.playlistId)}`;
-  dom.videoModalExternal.textContent = 'Abrir playlist en YouTube ↗';
   dom.videoModalExternal.hidden = false;
 
   if (!dom.videoModal.open) {
@@ -754,10 +1196,41 @@ function escapeHtml(str) {
 }
 
 /* ==========================================================================
-   Eventos de Interacción (Scroll Header, Densidad, Teclado y Swipe Móvil)
+   Eventos de Interacción (Tema, Idioma, Scroll, Densidad, Teclado y Swipe)
    ========================================================================== */
 
 function setupInteractions() {
+  // Sincronización de tema (botón, cambio de preferencia del SO y otras pestañas)
+  syncThemeChrome();
+  dom.themeToggle?.addEventListener('click', toggleColorScheme);
+  darkMediaQuery.addEventListener('change', () => {
+    // Nunca borra un override guardado; solo actualiza chrome/theme-color cuando sigue al sistema
+    syncThemeChrome();
+  });
+
+  // Selector de idioma ES / EN
+  for (const btn of dom.langButtons) {
+    btn.addEventListener('click', () => {
+      const nextLang = btn.dataset.lang;
+      if (nextLang && nextLang !== state.lang) {
+        setLanguage(nextLang);
+      }
+    });
+  }
+
+  // Mantener tema e idioma sincronizados entre pestañas
+  window.addEventListener('storage', (event) => {
+    if (event.key === COLOR_SCHEME_KEY || event.key === null) {
+      syncThemeChrome();
+    }
+    if (event.key === LANG_STORAGE_KEY || event.key === null) {
+      const next = safeGetStorage(LANG_STORAGE_KEY);
+      if ((next === 'es' || next === 'en') && next !== state.lang) {
+        setLanguage(next, { persist: false });
+      }
+    }
+  });
+
   // Header translúcido al salir del hero
   const updateHeader = () => {
     dom.header.classList.toggle('is-scrolled', window.scrollY > 40);
@@ -865,6 +1338,8 @@ function setupInteractions() {
    ========================================================================== */
 
 async function init() {
+  state.lang = getInitialLang();
+  applyStaticTranslations();
   setupInteractions();
 
   const [configResult, photosResult, videosResult] = await Promise.allSettled([
@@ -882,7 +1357,6 @@ async function init() {
     state.photos = photosResult.value.photos;
   }
 
-  // Fallback opcional vía GitHub Contents API si aún no se ha generado data/fotos.json
   if (state.photos.length === 0 && state.config?.github?.autoDiscoverFallback) {
     state.photos = await discoverPhotosFromGitHub(state.config.github);
   }
@@ -893,6 +1367,7 @@ async function init() {
     if (vData.playlistId) state.playlistId = vData.playlistId;
     if (vData.playlistUrl) state.playlistUrl = vData.playlistUrl;
     if (vData.playlistTitle) state.playlistTitle = vData.playlistTitle;
+    if (vData.playlistTitle_en) state.playlistTitleEn = vData.playlistTitle_en;
   }
 
   updateCounts();

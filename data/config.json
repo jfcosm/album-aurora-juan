@@ -6,6 +6,26 @@
   "region": "Región de Coquimbo",
   "subtitle": "Un archivo vivo con las fotografías y videos de nuestro matrimonio frente al mar y bajo el cielo de La Serena.",
   "dedication": "Cada imagen y cada instante grabado aquí guarda la calidez de ese 24 de junio de 2016: las risas compartidas, los abrazos sinceros y el comienzo de una historia que seguimos celebrando junto a quienes más queremos.",
+  "i18n": {
+    "es": {
+      "title": "Aurora & Juan — Matrimonio · 24 de Junio de 2016 · La Serena",
+      "date": "24 de Junio de 2016",
+      "location": "La Serena, Chile",
+      "footerLocation": "24 de Junio de 2016 · La Serena, Región de Coquimbo, Chile",
+      "subtitle": "Un archivo vivo con las fotografías y videos de nuestro matrimonio frente al mar y bajo el cielo de La Serena.",
+      "dedication": "Cada imagen y cada instante grabado aquí guarda la calidez de ese 24 de junio de 2016: las risas compartidas, los abrazos sinceros y el comienzo de una historia que seguimos celebrando junto a quienes más queremos.",
+      "heroAlt": "Aurora y Juan bailando en la celebración de su matrimonio en La Serena"
+    },
+    "en": {
+      "title": "Aurora & Juan — Wedding · June 24, 2016 · La Serena, Chile",
+      "date": "June 24, 2016",
+      "location": "La Serena, Chile",
+      "footerLocation": "June 24, 2016 · La Serena, Coquimbo Region, Chile",
+      "subtitle": "A living archive of the photographs and films from our wedding by the sea and under the skies of La Serena.",
+      "dedication": "Every photograph and every filmed moment here preserves the warmth of June 24, 2016: the shared laughter, heartfelt embraces, and the beginning of a story we continue celebrating with the people we love most.",
+      "heroAlt": "Aurora and Juan dancing at their wedding reception in La Serena, Chile"
+    }
+  },
   "hero": {
     "src": "fotos/WP_20160624_19_59_59_Pro.jpg",
     "alt": "Aurora y Juan bailando en la celebración de su matrimonio en La Serena",
