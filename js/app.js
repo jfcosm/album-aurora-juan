@@ -474,7 +474,7 @@ function openPhotoLightbox(index) {
 function getPosterForVideo(video, ytId) {
   if (video.poster) return encodeAssetPath(video.poster);
   if (ytId) return `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
-  return encodeAssetPath(state.config?.hero?.src || 'assets/hero.webp');
+  return encodeAssetPath(state.config?.hero?.src || state.photos[0]?.src || '');
 }
 
 function renderVideos() {

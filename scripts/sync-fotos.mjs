@@ -55,6 +55,38 @@ function formatLabel(rawName) {
 
 function formatCaption(filename) {
   const base = path.basename(filename, path.extname(filename));
+
+  // Formatea nombres de cámara con fecha y hora (ej: WP_20160624_19_21_25_Pro, IMG_20160624_192125)
+  const timestampMatch = base.match(
+    /(?:^|[_-])(\d{4})(\d{2})(\d{2})[_-](\d{2})[_-]?(\d{2})(?:[_-]?\d{2})?/
+  );
+  if (timestampMatch) {
+    const [, year, month, day, hour, minute] = timestampMatch;
+    const months = [
+      'Enero',
+      'Febrero',
+      'Marzo',
+      'Abril',
+      'Mayo',
+      'Junio',
+      'Julio',
+      'Agosto',
+      'Septiembre',
+      'Octubre',
+      'Noviembre',
+      'Diciembre',
+    ];
+    const mName = months[Number(month) - 1];
+    if (mName) {
+      return `${Number(day)} de ${mName} de ${year} · ${hour}:${minute} hrs`;
+    }
+  }
+
+  // Oculta códigos genéricos de cámara (IMG_1234, DSC0042, P1010023)
+  if (/^(img|dsc|dscn|dscf|pxl|mvimg|p\d{3})[-_\s]?\d+/i.test(base)) {
+    return '';
+  }
+
   const withoutPrefix = base.replace(/^\d+[-_\s]*/, '');
   const clean = withoutPrefix.replace(/[-_]+/g, ' ').trim();
   if (!clean) return '';
