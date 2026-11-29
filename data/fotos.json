@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T15:25:05.056Z",
+  "generatedAt": "2026-11-29T15:28:02.463Z",
   "folder": "fotos",
-  "count": 6,
+  "count": 18,
   "photos": [
     {
       "src": "fotos/01-ceremonia/01-capilla-la-serena.webp",
@@ -56,6 +56,114 @@
       "height": 1200,
       "caption": "El brindis del 24 de junio",
       "alt": "Dos copas de espumante iluminadas por luces cálidas de fondo"
+    },
+    {
+      "src": "fotos/WP_20160624_19_21_25_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 19 21 25 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_19_52_34_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 19 52 34 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_19_59_05_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 1280,
+      "height": 720,
+      "caption": "WP 20160624 19 59 05 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_19_59_59_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 19 59 59 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_14_03_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 14 03 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_17_54_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 17 54 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_19_21_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 19 21 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_32_08_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 32 08 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_32_16_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 32 16 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_32_48_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 32 48 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_35_49_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 35 49 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
+    },
+    {
+      "src": "fotos/WP_20160624_20_36_46_Pro.jpg",
+      "albumSlug": "general",
+      "album": "Recuerdos",
+      "width": 3840,
+      "height": 2160,
+      "caption": "WP 20160624 20 36 46 Pro",
+      "alt": "Fotografía del matrimonio de Aurora y Juan — Recuerdos"
     }
   ]
 }
