@@ -1,32 +1,160 @@
 {
-  "note": "Reemplaza el campo 'youtube' con el enlace completo o el ID de cada video no listado de YouTube (por ejemplo: 'https://youtu.be/dQw4w9WgXcQ' o 'dQw4w9WgXcQ').",
+  "playlistId": "PLVKT9mUtoLRs",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLVKT9mUtoLRs",
+  "playlistTitle": "Matrimonio Aurora y Juan",
   "videos": [
     {
-      "id": "video-resumen",
-      "title": "Resumen del Matrimonio",
-      "chapter": "Película Principal",
-      "duration": "05:30",
-      "description": "Los momentos más emotivos de nuestro 24 de junio en La Serena, desde los preparativos hasta el primer baile.",
-      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_1",
-      "poster": "fotos/WP_20160624_19_59_59_Pro.jpg"
-    },
-    {
-      "id": "video-ceremonia",
-      "title": "La Ceremonia Completa",
+      "id": "video-01",
+      "title": "Inicio de la Ceremonia",
       "chapter": "Ceremonia",
-      "duration": "32:15",
-      "description": "La entrada, los votos, el intercambio de anillos y la bendición acompañados de nuestra familia y amigos.",
-      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_2",
-      "poster": "fotos/WP_20160624_19_21_25_Pro.jpg"
+      "time": "19:26 hrs",
+      "duration": "1:04",
+      "description": "Primer registro de la ceremonia del matrimonio de Aurora y Juan en La Serena, acompañados de su familia y seres queridos.",
+      "youtube": "UO_RG22sMt8"
     },
     {
-      "id": "video-celebracion",
-      "title": "Brindis y Celebración",
+      "id": "video-02",
+      "title": "Momentos en la Capilla · I",
+      "chapter": "Ceremonia",
+      "time": "19:28 hrs",
+      "duration": "0:22",
+      "description": "Instante capturado durante la ceremonia religiosa del 24 de junio de 2016.",
+      "youtube": "N3wX6jNzC6Y"
+    },
+    {
+      "id": "video-03",
+      "title": "Instante de la Ceremonia",
+      "chapter": "Ceremonia",
+      "time": "19:29 hrs",
+      "duration": "0:01",
+      "description": "Breve destello grabado en vivo durante el desarrollo de la ceremonia.",
+      "youtube": "dEhvlG04z2Y"
+    },
+    {
+      "id": "video-04",
+      "title": "Momentos en la Capilla · II",
+      "chapter": "Ceremonia",
+      "time": "19:29 hrs",
+      "duration": "0:41",
+      "description": "Continuación del registro de la ceremonia junto a los invitados en La Serena.",
+      "youtube": "vb_4CkxZqvY"
+    },
+    {
+      "id": "video-05",
+      "title": "Palabras y Emoción",
+      "chapter": "Ceremonia",
+      "time": "19:31 hrs",
+      "duration": "1:36",
+      "description": "Uno de los pasajes más extensos y emotivos de la ceremonia de Aurora y Juan.",
+      "youtube": "Hhg0k3PPJ30"
+    },
+    {
+      "id": "video-06",
+      "title": "Unión y Compromiso",
+      "chapter": "Ceremonia",
+      "time": "19:33 hrs",
+      "duration": "0:35",
+      "description": "Recuerdo audiovisual de la ceremonia compartido con familiares y amigos.",
+      "youtube": "oja9mkA6yRs"
+    },
+    {
+      "id": "video-07",
+      "title": "Bendición y Aplausos",
+      "chapter": "Ceremonia",
+      "time": "19:34 hrs",
+      "duration": "0:36",
+      "description": "El cariño de todos los presentes acompañando este momento especial.",
+      "youtube": "rz-b-c20884"
+    },
+    {
+      "id": "video-08",
+      "title": "Cierre de la Ceremonia",
+      "chapter": "Ceremonia",
+      "time": "19:39 hrs",
+      "duration": "0:20",
+      "description": "Últimos minutos en la capilla antes de pasar a compartir la celebración.",
+      "youtube": "5B4Qm_TmSFw"
+    },
+    {
+      "id": "video-09",
+      "title": "Palabras de Bienvenida",
       "chapter": "Recepción",
-      "duration": "14:40",
-      "description": "Palabras de cariño, el brindis de la noche, el vals y la alegría compartida en la pista de baile.",
-      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_3",
-      "poster": "fotos/WP_20160624_19_52_34_Pro.jpg"
+      "time": "19:52 hrs",
+      "duration": "0:52",
+      "description": "Saludos, agradecimientos y el comienzo de la recepción junto a los invitados.",
+      "youtube": "lnfrLLbriAU"
+    },
+    {
+      "id": "video-10",
+      "title": "Brindis y Dedicatorias",
+      "chapter": "Recepción",
+      "time": "19:55 hrs",
+      "duration": "1:20",
+      "description": "Mensajes de afecto, sonrisas y buenos deseos dedicados a Aurora y Juan.",
+      "youtube": "X4yAdP6XIgk"
+    },
+    {
+      "id": "video-11",
+      "title": "Antesala del Primer Baile",
+      "chapter": "Recepción",
+      "time": "19:57 hrs",
+      "duration": "1:09",
+      "description": "Ambiente cálido y festivo en el salón preparándose para el baile de los novios.",
+      "youtube": "6UKkxFgRr3Y"
+    },
+    {
+      "id": "video-12",
+      "title": "El Baile de Aurora y Juan",
+      "chapter": "Recepción",
+      "time": "20:00 hrs",
+      "duration": "1:28",
+      "description": "Aurora y Juan bailando en el centro del salón rodeados por los aplausos de todos.",
+      "youtube": "ylafZ6bku-w"
+    },
+    {
+      "id": "video-13",
+      "title": "Compartiendo en la Recepción",
+      "chapter": "Celebración",
+      "time": "20:11 hrs",
+      "duration": "0:42",
+      "description": "Conversaciones, abrazos y alegría compartida durante la noche de celebración.",
+      "youtube": "VCP4uECONzU"
+    },
+    {
+      "id": "video-14",
+      "title": "Sonrisas de la Noche",
+      "chapter": "Celebración",
+      "time": "20:12 hrs",
+      "duration": "0:09",
+      "description": "Breve recuerdo espontáneo captado entre saludos y risas en el salón.",
+      "youtube": "x2bFmLYBzr8"
+    },
+    {
+      "id": "video-15",
+      "title": "Encuentros con la Familia",
+      "chapter": "Celebración",
+      "time": "20:30 hrs",
+      "duration": "0:17",
+      "description": "Momentos cercanos junto a familiares y amigos celebrando la unión.",
+      "youtube": "dtx_McZSJYA"
+    },
+    {
+      "id": "video-16",
+      "title": "Recuerdos en Familia · I",
+      "chapter": "Celebración",
+      "time": "20:36 hrs",
+      "duration": "0:11",
+      "description": "Instante grupal y despedida cálida del matrimonio en La Serena.",
+      "youtube": "U3dfDlO-rU4"
+    },
+    {
+      "id": "video-17",
+      "title": "Recuerdos en Familia · II",
+      "chapter": "Celebración",
+      "time": "20:36 hrs",
+      "duration": "0:12",
+      "description": "Cierre de nuestra colección de videos del 24 de junio de 2016.",
+      "youtube": "kLtLe_psejg"
     }
   ]
 }

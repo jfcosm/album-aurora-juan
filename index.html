@@ -203,12 +203,40 @@
             <div>
               <p class="section-eyebrow">Archivo audiovisual</p>
               <h2 class="section-title" id="videos-heading">Videos del Matrimonio</h2>
+              <p class="section-meta" id="video-summary"></p>
             </div>
-            <p class="section-lead">
-              Momentos en movimiento alojados de forma privada en YouTube. Toca cualquier película
-              para reproducirla en pantalla completa.
-            </p>
+            <div class="video-head__aside">
+              <p class="section-lead">
+                Revive en orden cronológico los momentos grabados de nuestro matrimonio en La
+                Serena. Toca cualquier video para verlo en pantalla completa.
+              </p>
+              <div class="video-head__actions" id="video-playlist-actions" hidden>
+                <button type="button" class="btn btn--dark" id="play-all-videos">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+                  </svg>
+                  Reproducir playlist completa
+                </button>
+                <a
+                  class="btn btn--outline"
+                  id="open-playlist-youtube"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver en YouTube ↗
+                </a>
+              </div>
+            </div>
           </div>
+
+          <div
+            class="filter-bar filter-bar--videos"
+            id="video-filters"
+            role="group"
+            aria-label="Filtrar videos por momento"
+            hidden
+          ></div>
 
           <div class="video-grid" id="video-grid" aria-live="polite"></div>
 
@@ -351,43 +379,56 @@
     >
       <div class="video-dialog__shell">
         <header class="video-dialog__bar">
-          <div>
+          <div class="video-dialog__heading-wrap">
             <p class="video-dialog__chapter" id="video-modal-chapter"></p>
             <h1 class="video-dialog__title" id="video-modal-title">Video del matrimonio</h1>
           </div>
-          <button
-            type="button"
-            class="icon-btn"
-            id="video-modal-close"
-            aria-label="Cerrar reproductor"
-            title="Cerrar (Esc)"
-            autofocus
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path
-                d="M6 6l12 12M18 6 6 18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-              />
-            </svg>
-          </button>
+          <div class="video-dialog__bar-actions">
+            <span class="video-dialog__counter" id="video-modal-counter"></span>
+            <button
+              type="button"
+              class="icon-btn"
+              id="video-modal-close"
+              aria-label="Cerrar reproductor"
+              title="Cerrar (Esc)"
+              autofocus
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6 6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
         </header>
 
         <div class="video-dialog__frame" id="video-player-host"></div>
 
         <footer class="video-dialog__foot">
           <p class="video-dialog__desc" id="video-modal-desc"></p>
-          <a
-            id="video-modal-external"
-            class="video-dialog__link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Abrir en YouTube ↗
-          </a>
+          <div class="video-dialog__controls">
+            <div class="video-dialog__nav" id="video-modal-nav">
+              <button type="button" class="video-nav-btn" id="video-prev" aria-label="Video anterior">
+                ← Anterior
+              </button>
+              <button type="button" class="video-nav-btn" id="video-next" aria-label="Video siguiente">
+                Siguiente →
+              </button>
+            </div>
+            <a
+              id="video-modal-external"
+              class="video-dialog__link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en YouTube ↗
+            </a>
+          </div>
         </footer>
       </div>
     </dialog>

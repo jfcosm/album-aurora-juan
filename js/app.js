@@ -10,9 +10,16 @@ const state = {
   photos: [],
   filteredPhotos: [],
   videos: [],
+  filteredVideos: [],
+  playlistId: null,
+  playlistUrl: null,
+  playlistTitle: 'Matrimonio Aurora y Juan',
   activeAlbum: 'todas',
+  activeVideoChapter: 'todos',
   density: 'comfortable',
   currentPhotoIndex: 0,
+  currentVideoIndex: 0,
+  isPlaylistMode: false,
   columnsCount: 0,
 };
 
@@ -31,6 +38,11 @@ const dom = {
   albumFilters: document.getElementById('album-filters'),
   photoGrid: document.getElementById('photo-grid'),
   photosEmpty: document.getElementById('photos-empty'),
+  videoSummary: document.getElementById('video-summary'),
+  videoPlaylistActions: document.getElementById('video-playlist-actions'),
+  playAllVideos: document.getElementById('play-all-videos'),
+  openPlaylistYoutube: document.getElementById('open-playlist-youtube'),
+  videoFilters: document.getElementById('video-filters'),
   videoGrid: document.getElementById('video-grid'),
   videosEmpty: document.getElementById('videos-empty'),
   densityButtons: [...document.querySelectorAll('.density-btn')],
@@ -51,9 +63,13 @@ const dom = {
   videoModal: document.getElementById('video-modal'),
   videoModalChapter: document.getElementById('video-modal-chapter'),
   videoModalTitle: document.getElementById('video-modal-title'),
+  videoModalCounter: document.getElementById('video-modal-counter'),
   videoModalClose: document.getElementById('video-modal-close'),
   videoPlayerHost: document.getElementById('video-player-host'),
   videoModalDesc: document.getElementById('video-modal-desc'),
+  videoModalNav: document.getElementById('video-modal-nav'),
+  videoPrev: document.getElementById('video-prev'),
+  videoNext: document.getElementById('video-next'),
   videoModalExternal: document.getElementById('video-modal-external'),
 };
 
@@ -266,12 +282,49 @@ function applyConfig(config) {
   }
 }
 
+function parseDurationSeconds(dur) {
+  if (!dur || typeof dur !== 'string') return 0;
+  const parts = dur.trim().split(':').map(Number);
+  if (parts.some(Number.isNaN)) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+
+function formatTotalRuntime(videos) {
+  const totalSec = videos.reduce((acc, v) => acc + parseDurationSeconds(v.duration), 0);
+  if (!totalSec) return '';
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  if (mins >= 60) {
+    const hrs = Math.floor(mins / 60);
+    const remMins = mins % 60;
+    return `${hrs} h ${remMins} min`;
+  }
+  return secs > 0 ? `${mins} min ${secs} s` : `${mins} min`;
+}
+
 function updateCounts() {
   const pCount = state.photos.length;
   const vCount = state.videos.length;
   dom.navPhotoCount.textContent = pCount ? `(${pCount})` : '';
   dom.navVideoCount.textContent = vCount ? `(${vCount})` : '';
-  dom.factCounts.textContent = `${pCount} fotografías · ${vCount} videos`;
+  const pLabel = pCount === 1 ? 'fotografía' : 'fotografías';
+  const vLabel = vCount === 1 ? 'video' : 'videos';
+  dom.factCounts.textContent = `${pCount} ${pLabel} · ${vCount} ${vLabel}`;
+
+  if (dom.videoSummary) {
+    const runtime = formatTotalRuntime(state.videos);
+    dom.videoSummary.textContent = vCount
+      ? `${vCount} ${vLabel}${runtime ? ` · ${runtime} en total` : ''}`
+      : '';
+  }
+
+  if (dom.videoPlaylistActions && state.playlistId) {
+    dom.videoPlaylistActions.hidden = false;
+    dom.openPlaylistYoutube.href =
+      state.playlistUrl || `https://www.youtube.com/playlist?list=${encodeURIComponent(state.playlistId)}`;
+  }
 }
 
 function getTargetColumns() {
@@ -477,9 +530,57 @@ function getPosterForVideo(video, ytId) {
   return encodeAssetPath(state.config?.hero?.src || state.photos[0]?.src || '');
 }
 
+function renderVideoFilters() {
+  const chapterMap = new Map();
+  for (const video of state.videos) {
+    const label = video.chapter || 'Momentos';
+    const slug = label.toLowerCase();
+    const entry = chapterMap.get(slug) || { slug, label, count: 0 };
+    entry.count += 1;
+    chapterMap.set(slug, entry);
+  }
+
+  dom.videoFilters.innerHTML = '';
+  if (chapterMap.size <= 1) {
+    dom.videoFilters.hidden = true;
+    return;
+  }
+
+  dom.videoFilters.hidden = false;
+  const chapters = [
+    { slug: 'todos', label: 'Todos', count: state.videos.length },
+    ...chapterMap.values(),
+  ];
+
+  const fragment = document.createDocumentFragment();
+  for (const ch of chapters) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-pill';
+    btn.setAttribute('aria-pressed', String(state.activeVideoChapter === ch.slug));
+    btn.innerHTML = `<span>${escapeHtml(ch.label)}</span><span class="filter-pill__count">${ch.count}</span>`;
+    btn.addEventListener('click', () => {
+      if (state.activeVideoChapter === ch.slug) return;
+      state.activeVideoChapter = ch.slug;
+      filterAndRenderVideos();
+      renderVideoFilters();
+    });
+    fragment.appendChild(btn);
+  }
+  dom.videoFilters.appendChild(fragment);
+}
+
+function filterAndRenderVideos() {
+  state.filteredVideos =
+    state.activeVideoChapter === 'todos'
+      ? [...state.videos]
+      : state.videos.filter((v) => (v.chapter || 'Momentos').toLowerCase() === state.activeVideoChapter);
+  renderVideos();
+}
+
 function renderVideos() {
   dom.videoGrid.innerHTML = '';
-  if (!state.videos.length) {
+  if (!state.filteredVideos.length) {
     dom.videosEmpty.hidden = false;
     return;
   }
@@ -487,7 +588,7 @@ function renderVideos() {
 
   const fragment = document.createDocumentFragment();
 
-  for (const video of state.videos) {
+  state.filteredVideos.forEach((video, index) => {
     const ytId = extractYouTubeId(video.youtube);
     const card = document.createElement('article');
     card.className = 'video-card';
@@ -495,8 +596,8 @@ function renderVideos() {
     const posterBtn = document.createElement('button');
     posterBtn.type = 'button';
     posterBtn.className = 'video-card__poster-btn';
-    posterBtn.setAttribute('aria-label', `Reproducir video: ${video.title}`);
-    posterBtn.addEventListener('click', () => openVideoModal(video, ytId));
+    posterBtn.setAttribute('aria-label', `Reproducir video ${index + 1}: ${video.title}`);
+    posterBtn.addEventListener('click', () => openVideoAtIndex(index));
 
     const img = document.createElement('img');
     img.src = getPosterForVideo(video, ytId);
@@ -506,11 +607,11 @@ function renderVideos() {
     img.loading = 'lazy';
     img.decoding = 'async';
 
-    // Si maxresdefault no existe en YouTube (devuelve 120x90 gris), cambia automáticamente a hqdefault
+    // Si maxresdefault no existe en YouTube (120x90 gris), cambia a mqdefault (16:9 sin barras)
     if (ytId && !video.poster) {
       img.addEventListener('load', () => {
         if (img.naturalWidth <= 120 && img.src.includes('maxresdefault')) {
-          img.src = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+          img.src = `https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`;
         }
       });
     }
@@ -539,7 +640,12 @@ function renderVideos() {
 
     const body = document.createElement('div');
     body.className = 'video-card__body';
+    const numLabel = String(index + 1).padStart(2, '0');
     body.innerHTML = `
+      <div class="video-card__meta">
+        <span>Video ${numLabel}</span>
+        ${video.time ? `<span>${escapeHtml(video.time)}</span>` : ''}
+      </div>
       <h3 class="video-card__title">${escapeHtml(video.title)}</h3>
       ${video.description ? `<p class="video-card__desc">${escapeHtml(video.description)}</p>` : ''}
       ${!ytId ? '<p class="video-card__pending">Pendiente de enlazar con YouTube en data/videos.json</p>' : ''}
@@ -547,28 +653,45 @@ function renderVideos() {
 
     card.append(posterBtn, body);
     fragment.appendChild(card);
-  }
+  });
 
   dom.videoGrid.appendChild(fragment);
 }
 
-function openVideoModal(video, ytId) {
-  dom.videoModalChapter.textContent = video.chapter || 'Video';
+function createYouTubeIframe(src, title) {
+  const iframe = document.createElement('iframe');
+  iframe.src = src;
+  iframe.title = title;
+  iframe.allow =
+    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.allowFullscreen = true;
+  return iframe;
+}
+
+function openVideoAtIndex(index) {
+  const total = state.filteredVideos.length;
+  if (!total) return;
+
+  const safeIndex = ((index % total) + total) % total;
+  state.currentVideoIndex = safeIndex;
+  state.isPlaylistMode = false;
+
+  const video = state.filteredVideos[safeIndex];
+  const ytId = extractYouTubeId(video.youtube);
+
+  dom.videoModalChapter.textContent = [video.chapter, video.time].filter(Boolean).join(' · ') || 'Video';
   dom.videoModalTitle.textContent = video.title || 'Video del matrimonio';
+  dom.videoModalCounter.textContent = `${safeIndex + 1} / ${total}`;
   dom.videoModalDesc.textContent = video.description || '';
+  dom.videoModalNav.hidden = total <= 1;
   dom.videoPlayerHost.innerHTML = '';
 
   if (ytId) {
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1`;
-    iframe.title = video.title || 'Video de YouTube';
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    dom.videoPlayerHost.appendChild(iframe);
-
+    const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1`;
+    dom.videoPlayerHost.appendChild(createYouTubeIframe(embedSrc, video.title || 'Video de YouTube'));
     dom.videoModalExternal.href = `https://youtu.be/${encodeURIComponent(ytId)}`;
+    dom.videoModalExternal.textContent = 'Abrir en YouTube ↗';
     dom.videoModalExternal.hidden = false;
   } else {
     dom.videoPlayerHost.innerHTML = `
@@ -583,7 +706,34 @@ function openVideoModal(video, ytId) {
     dom.videoModalExternal.hidden = true;
   }
 
-  dom.videoModal.showModal();
+  if (!dom.videoModal.open) {
+    dom.videoModal.showModal();
+  }
+}
+
+function openFullPlaylistModal() {
+  if (!state.playlistId) return;
+  state.isPlaylistMode = true;
+
+  dom.videoModalChapter.textContent = 'Reproducción continua';
+  dom.videoModalTitle.textContent = state.playlistTitle || 'Matrimonio Aurora y Juan';
+  dom.videoModalCounter.textContent = `${state.videos.length} videos`;
+  dom.videoModalDesc.textContent =
+    'Todos los videos del matrimonio de Aurora y Juan en reproducción continua desde YouTube.';
+  dom.videoModalNav.hidden = true;
+  dom.videoPlayerHost.innerHTML = '';
+
+  const embedSrc = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(state.playlistId)}&autoplay=1&rel=0&modestbranding=1`;
+  dom.videoPlayerHost.appendChild(createYouTubeIframe(embedSrc, state.playlistTitle));
+
+  dom.videoModalExternal.href =
+    state.playlistUrl || `https://www.youtube.com/playlist?list=${encodeURIComponent(state.playlistId)}`;
+  dom.videoModalExternal.textContent = 'Abrir playlist en YouTube ↗';
+  dom.videoModalExternal.hidden = false;
+
+  if (!dom.videoModal.open) {
+    dom.videoModal.showModal();
+  }
 }
 
 function encodeAssetPath(src) {
@@ -650,6 +800,22 @@ function setupInteractions() {
   // Detener reproducción de YouTube al cerrar el modal de video
   dom.videoModal.addEventListener('close', () => {
     dom.videoPlayerHost.innerHTML = '';
+    state.isPlaylistMode = false;
+  });
+
+  // Reproducir playlist completa y navegación Anterior / Siguiente entre videos
+  dom.playAllVideos?.addEventListener('click', openFullPlaylistModal);
+  dom.videoPrev?.addEventListener('click', () => openVideoAtIndex(state.currentVideoIndex - 1));
+  dom.videoNext?.addEventListener('click', () => openVideoAtIndex(state.currentVideoIndex + 1));
+  dom.videoModal.addEventListener('keydown', (event) => {
+    if (state.isPlaylistMode) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      openVideoAtIndex(state.currentVideoIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      openVideoAtIndex(state.currentVideoIndex + 1);
+    }
   });
 
   // Navegación del lightbox (clics)
@@ -721,14 +887,19 @@ async function init() {
     state.photos = await discoverPhotosFromGitHub(state.config.github);
   }
 
-  if (videosResult.status === 'fulfilled' && Array.isArray(videosResult.value.videos)) {
-    state.videos = videosResult.value.videos;
+  if (videosResult.status === 'fulfilled') {
+    const vData = videosResult.value;
+    if (Array.isArray(vData.videos)) state.videos = vData.videos;
+    if (vData.playlistId) state.playlistId = vData.playlistId;
+    if (vData.playlistUrl) state.playlistUrl = vData.playlistUrl;
+    if (vData.playlistTitle) state.playlistTitle = vData.playlistTitle;
   }
 
   updateCounts();
   renderAlbumFilters();
   filterAndRenderPhotos();
-  renderVideos();
+  renderVideoFilters();
+  filterAndRenderVideos();
 }
 
 init();
