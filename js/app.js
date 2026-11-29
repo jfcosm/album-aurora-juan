@@ -43,6 +43,14 @@ const I18N = {
     videoFiltersAria: 'Filtrar videos por momento',
     videosEmptyTitle: 'Aún no se han agregado videos',
     videosEmptyDesc: 'Agrega los enlaces no listados de YouTube en data/videos.json.',
+    footerChurchPrefix: 'Ceremonia realizada en',
+    footerChurchName: 'La Iglesia de Jesucristo de los Santos de los Últimos Días',
+    footerChurchUrl: 'https://www.churchofjesuschrist.org/?lang=spa',
+    footerCreditStart: 'Esta web se hizo con el',
+    footerCreditMid: 'y',
+    footerCreditBy: 'de',
+    loveLabel: 'amor',
+    energyLabel: 'energía',
     backToTop: 'Volver arriba',
     allPhotos: 'Todas',
     allVideos: 'Todos',
@@ -116,6 +124,14 @@ const I18N = {
     videoFiltersAria: 'Filter videos by chapter',
     videosEmptyTitle: 'No videos added yet',
     videosEmptyDesc: 'Add your unlisted YouTube links to data/videos.json.',
+    footerChurchPrefix: 'Ceremony held at',
+    footerChurchName: 'The Church of Jesus Christ of Latter-day Saints',
+    footerChurchUrl: 'https://www.churchofjesuschrist.org/?lang=eng',
+    footerCreditStart: 'Made with',
+    footerCreditMid: 'and',
+    footerCreditBy: 'by',
+    loveLabel: 'love',
+    energyLabel: 'energy',
     backToTop: 'Back to top',
     allPhotos: 'All',
     allVideos: 'All',
@@ -245,6 +261,9 @@ const dom = {
   videoGrid: document.getElementById('video-grid'),
   videosEmpty: document.getElementById('videos-empty'),
   footerMeta: document.getElementById('footer-meta'),
+  footerChurchLink: document.getElementById('footer-church-link'),
+  emojiLove: document.getElementById('emoji-love'),
+  emojiEnergy: document.getElementById('emoji-energy'),
   densityButtons: [...document.querySelectorAll('.density-btn')],
 
   // Lightbox de fotos
@@ -446,6 +465,12 @@ function applyStaticTranslations() {
   dom.videoModalClose?.setAttribute('title', dict.closeEscTitle);
   dom.videoPrev?.setAttribute('aria-label', dict.videoPrevAria);
   dom.videoNext?.setAttribute('aria-label', dict.videoNextAria);
+
+  if (dom.footerChurchLink) {
+    dom.footerChurchLink.href = dict.footerChurchUrl;
+  }
+  dom.emojiLove?.setAttribute('aria-label', dict.loveLabel);
+  dom.emojiEnergy?.setAttribute('aria-label', dict.energyLabel);
 
   syncThemeChrome();
 }
