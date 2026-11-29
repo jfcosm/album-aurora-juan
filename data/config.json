@@ -1,0 +1,22 @@
+{
+  "couple": "Aurora & Juan",
+  "title": "Aurora & Juan — Matrimonio · 24 de Junio de 2016",
+  "date": "24 de Junio de 2016",
+  "location": "La Serena, Chile",
+  "region": "Región de Coquimbo",
+  "subtitle": "Un archivo vivo con las fotografías y videos de nuestro matrimonio frente al mar y bajo el cielo de La Serena.",
+  "dedication": "Cada imagen y cada instante grabado aquí guarda la calidez de ese 24 de junio de 2016: las risas compartidas, los abrazos sinceros y el comienzo de una historia que seguimos celebrando junto a quienes más queremos.",
+  "hero": {
+    "src": "assets/hero.webp",
+    "alt": "Atardecer de invierno en La Serena con arcos coloniales y arreglos florales blancos",
+    "width": 1376,
+    "height": 768
+  },
+  "github": {
+    "owner": "jfcosm",
+    "repo": "album-aurora-juan",
+    "branch": "main",
+    "photosFolder": "fotos",
+    "autoDiscoverFallback": true
+  }
+}

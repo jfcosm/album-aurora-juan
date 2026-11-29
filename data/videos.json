@@ -1,0 +1,32 @@
+{
+  "note": "Reemplaza el campo 'youtube' con el enlace completo o el ID de cada video no listado de YouTube (por ejemplo: 'https://youtu.be/dQw4w9WgXcQ' o 'dQw4w9WgXcQ').",
+  "videos": [
+    {
+      "id": "video-resumen",
+      "title": "Resumen del Matrimonio",
+      "chapter": "Película Principal",
+      "duration": "05:30",
+      "description": "Los momentos más emotivos de nuestro 24 de junio en La Serena, desde los preparativos hasta el primer baile.",
+      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_1",
+      "poster": "fotos/01-ceremonia/01-capilla-la-serena.webp"
+    },
+    {
+      "id": "video-ceremonia",
+      "title": "La Ceremonia Completa",
+      "chapter": "Ceremonia",
+      "duration": "32:15",
+      "description": "La entrada, los votos, el intercambio de anillos y la bendición acompañados de nuestra familia y amigos.",
+      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_2",
+      "poster": "fotos/02-detalles/01-anillos-boda.webp"
+    },
+    {
+      "id": "video-celebracion",
+      "title": "Brindis y Celebración",
+      "chapter": "Recepción",
+      "duration": "14:40",
+      "description": "Palabras de cariño, el brindis de la noche, el vals y la alegría compartida en la pista de baile.",
+      "youtube": "REEMPLAZAR_CON_URL_O_ID_YOUTUBE_3",
+      "poster": "fotos/03-celebracion/01-mesa-velas.webp"
+    }
+  ]
+}

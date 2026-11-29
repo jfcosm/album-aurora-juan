@@ -1,0 +1,39 @@
+name: Actualizar galería de fotos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fotos/**'
+      - 'scripts/sync-fotos.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerar data/fotos.json
+        run: node scripts/sync-fotos.mjs
+
+      - name: Guardar cambios si hubo actualizaciones
+        run: |
+          if git diff --quiet data/fotos.json; then
+            echo "Sin cambios en data/fotos.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fotos.json
+          git commit -m "chore: actualizar índice de fotografías"
+          git push

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aurora &amp; Juan — Matrimonio · 24 de Junio de 2016 · La Serena</title>
+    <meta
+      name="description"
+      content="Álbum de fotografías y videos del matrimonio de Aurora y Juan, celebrado en La Serena, Chile, el 24 de junio de 2016."
+    />
+    <meta name="theme-color" content="#faf7f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aurora &amp; Juan — 24 de Junio de 2016" />
+    <meta
+      property="og:description"
+      content="Recuerdos en fotografías y videos de nuestro matrimonio en La Serena, Chile."
+    />
+    <meta property="og:image" content="assets/hero.webp" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1c19'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23f5efe6'%3EA%26J%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#fotografias">Ir a las fotografías</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#inicio" aria-label="Aurora y Juan — Inicio">
+          <span class="brand__monogram">A <em>&amp;</em> J</span>
+          <span class="brand__meta">24 · 06 · 2016</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a class="site-nav__link" href="#fotografias">
+            Fotografías
+            <span class="site-nav__count" id="nav-photo-count" aria-hidden="true"></span>
+          </a>
+          <a class="site-nav__link" href="#videos">
+            Videos
+            <span class="site-nav__count" id="nav-video-count" aria-hidden="true"></span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- Hero Editorial -->
+      <section class="hero" aria-label="Portada del álbum">
+        <figure class="hero__media">
+          <img
+            id="hero-image"
+            src="assets/hero.webp"
+            alt="Atardecer de invierno en La Serena con arcos coloniales y arreglos florales blancos"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="hero__scrim" aria-hidden="true"></div>
+        </figure>
+
+        <div class="container hero__content">
+          <p class="hero__eyebrow" id="hero-eyebrow">La Serena, Chile · 24 de Junio de 2016</p>
+          <h1 class="hero__title" id="hero-title">
+            Aurora <span class="hero__amp" aria-hidden="true">&amp;</span> Juan
+          </h1>
+          <p class="hero__subtitle" id="hero-subtitle">
+            Un archivo vivo con las fotografías y videos de nuestro matrimonio frente al mar y bajo
+            el cielo de La Serena.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#fotografias">Explorar fotografías</a>
+            <a class="btn btn--ghost" href="#videos">Ver videos</a>
+          </div>
+        </div>
+
+        <a class="hero__scroll" href="#historia" aria-label="Desplazar hacia el contenido">
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- Dedicatoria y Datos Clave -->
+      <section class="story section--deferred" id="historia" aria-labelledby="historia-heading">
+        <div class="container story__inner">
+          <h2 id="historia-heading" class="visually-hidden">Detalles de la celebración</h2>
+          <p class="story__quote" id="story-dedication">
+            Cada imagen y cada instante grabado aquí guarda la calidez de ese 24 de junio de 2016:
+            las risas compartidas, los abrazos sinceros y el comienzo de una historia que seguimos
+            celebrando junto a quienes más queremos.
+          </p>
+
+          <dl class="facts">
+            <div class="facts__item">
+              <dt class="facts__label">Fecha</dt>
+              <dd class="facts__value" id="fact-date">24 de Junio de 2016</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Lugar</dt>
+              <dd class="facts__value" id="fact-location">La Serena, Chile</dd>
+            </div>
+            <div class="facts__item">
+              <dt class="facts__label">Archivo</dt>
+              <dd class="facts__value" id="fact-counts">Fotografías &amp; Videos</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Galería de Fotografías -->
+      <section
+        class="gallery-section section--deferred"
+        id="fotografias"
+        aria-labelledby="fotografias-heading"
+      >
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">Colección fotográfica</p>
+              <h2 class="section-title" id="fotografias-heading">Fotografías</h2>
+            </div>
+
+            <div class="gallery-controls">
+              <div
+                class="filter-bar"
+                id="album-filters"
+                role="group"
+                aria-label="Filtrar fotografías por momento"
+              ></div>
+
+              <div class="density-toggle" role="group" aria-label="Densidad de la galería">
+                <button
+                  type="button"
+                  class="density-btn"
+                  data-density="comfortable"
+                  aria-pressed="true"
+                  title="Vista amplia"
+                >
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                    <rect x="2.5" y="3" width="6.5" height="14" rx="1.2" fill="currentColor" />
+                    <rect x="11" y="3" width="6.5" height="14" rx="1.2" fill="currentColor" />
+                  </svg>
+                  <span class="visually-hidden">Vista amplia</span>
+                </button>
+                <button
+                  type="button"
+                  class="density-btn"
+                  data-density="compact"
+                  aria-pressed="false"
+                  title="Vista compacta"
+                >
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                    <rect x="2" y="3" width="4.2" height="6" rx="1" fill="currentColor" />
+                    <rect x="7.9" y="3" width="4.2" height="6" rx="1" fill="currentColor" />
+                    <rect x="13.8" y="3" width="4.2" height="6" rx="1" fill="currentColor" />
+                    <rect x="2" y="11" width="4.2" height="6" rx="1" fill="currentColor" />
+                    <rect x="7.9" y="11" width="4.2" height="6" rx="1" fill="currentColor" />
+                    <rect x="13.8" y="11" width="4.2" height="6" rx="1" fill="currentColor" />
+                  </svg>
+                  <span class="visually-hidden">Vista compacta</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="gallery-grid"
+            id="photo-grid"
+            data-density="comfortable"
+            aria-live="polite"
+          ></div>
+
+          <div class="empty-state" id="photos-empty" hidden>
+            <p class="empty-state__title">Aún no hay fotografías en la carpeta <code>fotos/</code></p>
+            <p class="empty-state__desc">
+              Sube tus imágenes en formato JPG, PNG o WebP dentro de <code>fotos/</code> en GitHub
+              para que aparezcan automáticamente aquí.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Videos (YouTube No Listados) -->
+      <section
+        class="videos-section section--deferred"
+        id="videos"
+        aria-labelledby="videos-heading"
+      >
+        <div class="container">
+          <div class="section-head section-head--stack">
+            <div>
+              <p class="section-eyebrow">Archivo audiovisual</p>
+              <h2 class="section-title" id="videos-heading">Videos del Matrimonio</h2>
+            </div>
+            <p class="section-lead">
+              Momentos en movimiento alojados de forma privada en YouTube. Toca cualquier película
+              para reproducirla en pantalla completa.
+            </p>
+          </div>
+
+          <div class="video-grid" id="video-grid" aria-live="polite"></div>
+
+          <div class="empty-state" id="videos-empty" hidden>
+            <p class="empty-state__title">Aún no se han agregado videos</p>
+            <p class="empty-state__desc">
+              Agrega los enlaces no listados de YouTube en <code>data/videos.json</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section--deferred">
+      <div class="container site-footer__inner">
+        <p class="site-footer__monogram">Aurora <em>&amp;</em> Juan</p>
+        <p class="site-footer__meta">24 de Junio de 2016 · La Serena, Región de Coquimbo, Chile</p>
+        <a class="site-footer__top" href="#inicio">
+          Volver arriba
+          <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+            <path
+              d="M10 15V5m0 0-4.5 4.5M10 5l4.5 4.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <!-- Lightbox de Fotografías (nativo <dialog> modal con light-dismiss) -->
+    <dialog
+      id="photo-lightbox"
+      class="modal modal--photo"
+      closedby="any"
+      aria-labelledby="lightbox-heading"
+    >
+      <div class="lightbox__shell">
+        <header class="lightbox__bar">
+          <div class="lightbox__meta">
+            <h1 id="lightbox-heading" class="lightbox__album">Fotografía</h1>
+            <span class="lightbox__counter" id="lightbox-counter">1 / 1</span>
+          </div>
+
+          <div class="lightbox__actions">
+            <a
+              id="lightbox-download"
+              class="icon-btn"
+              href="#"
+              download
+              aria-label="Descargar fotografía original"
+              title="Descargar original"
+            >
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                <path
+                  d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="icon-btn"
+              id="lightbox-close"
+              aria-label="Cerrar visor"
+              title="Cerrar (Esc)"
+              autofocus
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path
+                  d="M6 6l12 12M18 6 6 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="lightbox__stage" id="lightbox-stage">
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--prev"
+            id="lightbox-prev"
+            aria-label="Fotografía anterior"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path
+                d="M15 5 8 12l7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <figure class="lightbox__figure">
+            <img id="lightbox-img" src="" alt="" decoding="async" />
+            <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
+          </figure>
+
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--next"
+            id="lightbox-next"
+            aria-label="Fotografía siguiente"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path
+                d="m9 5 7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Reproductor de Videos YouTube (nativo <dialog> modal con carga bajo demanda) -->
+    <dialog
+      id="video-modal"
+      class="modal modal--video"
+      closedby="any"
+      aria-labelledby="video-modal-title"
+    >
+      <div class="video-dialog__shell">
+        <header class="video-dialog__bar">
+          <div>
+            <p class="video-dialog__chapter" id="video-modal-chapter"></p>
+            <h1 class="video-dialog__title" id="video-modal-title">Video del matrimonio</h1>
+          </div>
+          <button
+            type="button"
+            class="icon-btn"
+            id="video-modal-close"
+            aria-label="Cerrar reproductor"
+            title="Cerrar (Esc)"
+            autofocus
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <div class="video-dialog__frame" id="video-player-host"></div>
+
+        <footer class="video-dialog__foot">
+          <p class="video-dialog__desc" id="video-modal-desc"></p>
+          <a
+            id="video-modal-external"
+            class="video-dialog__link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir en YouTube ↗
+          </a>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

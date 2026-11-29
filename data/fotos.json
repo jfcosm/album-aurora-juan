@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-11-29T15:04:16.321Z",
+  "folder": "fotos",
+  "count": 6,
+  "photos": [
+    {
+      "src": "fotos/01-ceremonia/01-capilla-la-serena.webp",
+      "albumSlug": "01-ceremonia",
+      "album": "Ceremonia",
+      "width": 1200,
+      "height": 896,
+      "caption": "Luz de tarde en la capilla · La Serena",
+      "alt": "Capilla colonial de piedra iluminada con velas y rosas blancas en La Serena"
+    },
+    {
+      "src": "fotos/01-ceremonia/02-ramo-de-novia.webp",
+      "albumSlug": "01-ceremonia",
+      "album": "Ceremonia",
+      "width": 896,
+      "height": 1200,
+      "caption": "Ramo de novia con rosas blancas y olivo",
+      "alt": "Ramo de novia de rosas blancas, ranúnculos y ramas de olivo con cinta de seda marfil"
+    },
+    {
+      "src": "fotos/02-detalles/01-anillos-boda.webp",
+      "albumSlug": "02-detalles",
+      "album": "Detalles",
+      "width": 1200,
+      "height": 896,
+      "caption": "Alianzas de matrimonio",
+      "alt": "Dos alianzas de oro sobre papel artesanal junto a una rama de olivo"
+    },
+    {
+      "src": "fotos/02-detalles/02-faro-monumental.webp",
+      "albumSlug": "02-detalles",
+      "album": "Detalles",
+      "width": 896,
+      "height": 1200,
+      "caption": "Atardecer de invierno en el Faro Monumental",
+      "alt": "Faro Monumental de La Serena frente al océano Pacífico al atardecer"
+    },
+    {
+      "src": "fotos/03-celebracion/01-mesa-velas.webp",
+      "albumSlug": "03-celebracion",
+      "album": "Celebración",
+      "width": 1200,
+      "height": 896,
+      "caption": "Cena bajo las luces de la celebración",
+      "alt": "Mesa de recepción iluminada con velas, copas de cristal y flores blancas bajo guirnaldas"
+    },
+    {
+      "src": "fotos/03-celebracion/02-brindis-noche.webp",
+      "albumSlug": "03-celebracion",
+      "album": "Celebración",
+      "width": 896,
+      "height": 1200,
+      "caption": "El brindis del 24 de junio",
+      "alt": "Dos copas de espumante iluminadas por luces cálidas de fondo"
+    }
+  ]
+}
